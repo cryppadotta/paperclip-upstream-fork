@@ -268,6 +268,7 @@ export const CONNECTABLE_APP_SLUGS = new Set([
   "marketstack",
   "lovable",
   "greptile",
+  "creative-claw",
 ]);
 
 export const CONNECTABLE_APP_DEFINITIONS = APP_DEFINITIONS.filter((app) =>

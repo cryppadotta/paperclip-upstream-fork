@@ -1400,6 +1400,27 @@
       "keyPermissions": "Copy a Production or Test API key from Courier Settings -> API Keys."
     },
     {
+      "app": "creative-claw",
+      "method": "mcp-oauth",
+      "auth": "oauth",
+      "policy": "explicit",
+      "requestedScopes": [
+        "profile",
+        "email"
+      ],
+      "capability": "write",
+      "supportedActions": "Discover AI media models, brand themes, and assets, generate and edit images, videos, speech, music, characters, and multi-shot films, and manage Creative Claw library resources via Creative Claw's official hosted MCP server.",
+      "evidence": [
+        "https://app.creativeclaw.co/.well-known/oauth-protected-resource/mcp",
+        "https://app.creativeclaw.co/.well-known/oauth-authorization-server",
+        "https://creativeclaw.co/.well-known/mcp.json",
+        "https://creativeclaw.co/auth.md",
+        "https://creativeclaw.co/developers/"
+      ],
+      "reviewedAt": "2026-12-19",
+      "liveProof": "not-run (protocol-verified: POST https://app.creativeclaw.co/mcp returned 401 with WWW-Authenticate resource_metadata; RFC 9728 protected-resource metadata 200 OK with scopes_supported [profile, email]; RFC 8414 auth server metadata via Clerk 200 OK with PKCE S256; RFC 7591 DCR POST https://clerk.creativeclaw.co/oauth/register returned 201 Created for both loopback and HTTPS redirect URIs; openid intentionally omitted per auth.md; interactive browser OAuth sign-in not run headlessly)"
+    },
+    {
       "app": "cron-job-org",
       "method": "rest-api-key",
       "auth": "api_key",

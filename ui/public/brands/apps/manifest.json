@@ -463,6 +463,12 @@
       "localAsset": "/brands/apps/courier.png"
     },
     {
+      "slug": "creative-claw",
+      "provider": "Creative Claw",
+      "catalogVisible": true,
+      "localAsset": "/brands/apps/creative-claw.png"
+    },
+    {
       "slug": "cron-job-org",
       "provider": "cron-job.org",
       "catalogVisible": true,
