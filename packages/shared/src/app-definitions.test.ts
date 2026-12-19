@@ -994,7 +994,7 @@ describe("AppDefinition catalog", () => {
       "similarweb",
       "xero",
     ]);
-    expect(APP_STORE_DEFINITIONS).toHaveLength(319);
+    expect(APP_STORE_DEFINITIONS).toHaveLength(320);
     const connectableSlugs = new Set(
       CONNECTABLE_APP_DEFINITIONS.map((entry) => entry.slug),
     );
@@ -6295,4 +6295,47 @@ it("exposes Greptile in the app store with a default REST API v1 review method, 
     access: "all_agents",
     askFirstRiskLevels: ["write", "destructive"],
   });
+});
+
+it("includes Supermetrics as a hosted MCP OAuth DCR and API key connector", () => {
+  const app = APP_STORE_DEFINITIONS.find((entry) => entry.slug === "supermetrics");
+  expect(app).toBeDefined();
+  expect(app!.categories).toEqual(["analytics", "data"]);
+  expect(app!.branding?.logoUrl).toBe("/brands/apps/supermetrics.png");
+  expect(app!.methods.map((method) => method.key)).toEqual(["mcp-oauth", "mcp-api-key"]);
+  expect(app!.methods[0]).toMatchObject({
+    key: "mcp-oauth",
+    transport: "mcp_remote",
+    auth: "oauth",
+    oauthClientRegistration: "dcr",
+    ownershipModes: ["dcr"],
+    riskTier: "S3",
+    defaults: {
+      serverUrl: "https://mcp.supermetrics.com/mcp",
+      discoveryUrl: "https://mcp.supermetrics.com/.well-known/oauth-protected-resource/mcp",
+      authorizationEndpoint: "https://api.supermetrics.com/oauth/authorize",
+      tokenEndpoint: "https://api.supermetrics.com/oauth/token",
+    },
+  });
+  expect(app!.methods[1]).toMatchObject({
+    key: "mcp-api-key",
+    transport: "mcp_remote",
+    auth: "api_key",
+    ownershipModes: ["customer"],
+    defaults: {
+      serverUrl: "https://mcp.supermetrics.com/mcp",
+    },
+    keyPlacement: {
+      location: "header",
+      name: "Authorization",
+      prefix: "Bearer ",
+    },
+  });
+  expect(app!.reviewedTools).toMatchObject({
+    quarantineNewEntries: true,
+    unlisted: "write",
+  });
+  expect(app!.reviewedTools?.read).toHaveLength(18);
+  expect(app!.reviewedTools?.write).toHaveLength(12);
+  expect(app!.agentInstructions?.id).toBe("supermetrics-default-v1");
 });

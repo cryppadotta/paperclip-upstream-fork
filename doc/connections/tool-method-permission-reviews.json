@@ -7156,6 +7156,50 @@
       "reviewedAt": "2026-12-10",
       "liveProof": "not-run",
       "evidenceLimit": "Acts as the automatic fallback method when Paperclip Cloud's dreamdata.mcp profile is not advertised, supporting RFC 7591 dynamic client registration on Dreamdata-allowlisted self-hosted callbacks and customer-supplied OAuth client credentials under Advanced (from mcp-feedback@dreamdata.io). Dreamdata's OAuth server uses a closed client/redirect-URI allowlist and does not support CIMD (client_id_metadata_document_supported: false). Public MCP and OAuth 2.1 metadata verified live on 2026-12-10; account-bound live OAuth proof pending allowlist approval."
+    },
+    {
+      "app": "supermetrics",
+      "method": "mcp-oauth",
+      "auth": "oauth",
+      "policy": "explicit",
+      "requestedScopes": [
+        "team_read",
+        "user_read",
+        "ds_logins_read",
+        "ds_accounts_read",
+        "ds_queries_run",
+        "openid",
+        "offline_access",
+        "business_context_read",
+        "business_context_write"
+      ],
+      "capability": "write",
+      "supportedActions": "Discover connected marketing data sources, accounts, and fields, run async marketing queries, and manage campaigns, dashboards, and business context via Supermetrics' official hosted MCP server using OAuth 2.1 Dynamic Client Registration.",
+      "evidence": [
+        "https://mcp.supermetrics.com/.well-known/oauth-protected-resource/mcp",
+        "https://api.supermetrics.com/.well-known/oauth-authorization-server",
+        "https://api.supermetrics.com/oauth/register",
+        "https://mcp.supermetrics.com/openapi.json"
+      ],
+      "reviewedAt": "2026-12-19",
+      "liveProof": "not-run",
+      "evidenceLimit": "Live protocol discovery verified on 2026-12-19: GET /health returned 200 healthy, POST /mcp returned 401 with WWW-Authenticate resource_metadata, RFC 9728 PRM and RFC 8414 AS metadata returned 200, RFC 7591 DCR at https://api.supermetrics.com/oauth/register with loopback redirect returned 201 Created, and /openapi.json returned 30 tool definitions. Interactive browser OAuth token exchange pending account sign-in."
+    },
+    {
+      "app": "supermetrics",
+      "method": "mcp-api-key",
+      "auth": "api_key",
+      "policy": "explicit",
+      "requestedScopes": [],
+      "capability": "write",
+      "supportedActions": "Connect to Supermetrics' official hosted MCP server using a customer-created Supermetrics API key as a Bearer token.",
+      "evidence": [
+        "https://mcp.supermetrics.com/openapi.json",
+        "https://supermetrics.com/docs/product-api-oauth/"
+      ],
+      "reviewedAt": "2026-12-19",
+      "liveProof": "not-run",
+      "evidenceLimit": "Hosted MCP endpoint and 30 tool definitions verified live on 2026-12-19. Authenticated API key verification pending Supermetrics API key provisioning."
     }
   ]
 }
