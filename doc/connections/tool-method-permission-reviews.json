@@ -2212,6 +2212,40 @@
       "liveProof": "verified-live: Connected live against https://mcp.frankfurter.dev/ with zero auth, synced all 4 reviewed read-only MCP tools (convert, get_rates, list_currencies, list_providers) defaulted to Allowed with Track D frankfurter-default-v1 enabled, and executed a real Paperclip agent task invoking get_rates, convert, list_currencies, and list_providers live. Not run: reconnect and revocation were not separately exercised live."
     },
     {
+      "app": "gamma",
+      "method": "mcp-oauth",
+      "auth": "oauth",
+      "policy": "explicit",
+      "requestedScopes": [
+        "generate",
+        "gamma:read"
+      ],
+      "capability": "write",
+      "supportedActions": "Search and read Gamma workspaces, themes, folders, and presentations, and generate, edit, or export decks, documents, webpages, and social posts via Gamma's official hosted MCP server.",
+      "evidence": [
+        "https://mcp.gamma.app/.well-known/oauth-protected-resource",
+        "https://auth.gamma.app/.well-known/oauth-authorization-server",
+        "https://developers.gamma.app"
+      ],
+      "reviewedAt": "2026-12-19",
+      "liveProof": "not-run (protocol-verified: RFC 9728 protected-resource metadata 200 OK, RFC 8414 auth server metadata 200 OK with PKCE S256, loopback DCR POST https://auth.gamma.app/oauth/register 201 Created, non-loopback HTTPS DCR 400 invalid_redirect_uri confirming customer OAuth fallback; vaulted Gamma test account is Free Google SSO with no interactive browser OAuth token)"
+    },
+    {
+      "app": "gamma",
+      "method": "mcp-api-key",
+      "auth": "api_key",
+      "policy": "provider-key",
+      "requestedScopes": [],
+      "capability": "provider-controlled",
+      "supportedActions": "Search and read Gamma workspaces, themes, folders, and presentations, and generate, edit, or export decks, documents, webpages, and social posts via Gamma's official hosted MCP server using an X-API-KEY header.",
+      "evidence": [
+        "https://mcp.gamma.app/mcp",
+        "https://developers.gamma.app"
+      ],
+      "reviewedAt": "2026-12-19",
+      "liveProof": "not-run (protocol-verified: unauthenticated POST https://mcp.gamma.app/mcp returned 401 requesting X-API-KEY or Authorization: Bearer; vaulted Gamma account is Free tier without Pro/Ultra API key)"
+    },
+    {
       "app": "gauge",
       "method": "mcp-api-key",
       "auth": "api_key",

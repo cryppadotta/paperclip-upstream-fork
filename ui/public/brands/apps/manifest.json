@@ -723,6 +723,12 @@
       "darkAsset": "/brands/apps/frankfurter-dark.svg"
     },
     {
+      "slug": "gamma",
+      "provider": "Gamma",
+      "catalogVisible": true,
+      "localAsset": "/brands/apps/gamma.png"
+    },
+    {
       "slug": "gauge",
       "provider": "Gauge",
       "catalogVisible": true,

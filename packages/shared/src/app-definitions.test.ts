@@ -994,7 +994,7 @@ describe("AppDefinition catalog", () => {
       "similarweb",
       "xero",
     ]);
-    expect(APP_STORE_DEFINITIONS).toHaveLength(319);
+    expect(APP_STORE_DEFINITIONS).toHaveLength(320);
     const connectableSlugs = new Set(
       CONNECTABLE_APP_DEFINITIONS.map((entry) => entry.slug),
     );
@@ -6295,4 +6295,39 @@ it("exposes Greptile in the app store with a default REST API v1 review method, 
     access: "all_agents",
     askFirstRiskLevels: ["write", "destructive"],
   });
+});
+
+it("exposes Gamma in the app store with hosted MCP OAuth DCR and API key methods", () => {
+  const app = APP_STORE_DEFINITIONS.find((entry) => entry.slug === "gamma");
+  expect(app).toBeDefined();
+  expect(app!.categories[0]).toBe("content");
+  expect(app!.branding?.logoUrl).toBe("/brands/apps/gamma.png");
+  expect(app!.methods).toHaveLength(2);
+  expect(app!.methods[0]).toMatchObject({
+    key: "mcp-oauth",
+    transport: "mcp_remote",
+    auth: "oauth",
+    ownershipModes: ["dcr", "customer"],
+    grantKinds: ["user"],
+    defaults: {
+      serverUrl: "https://mcp.gamma.app/mcp",
+      discoveryUrl: "https://mcp.gamma.app/.well-known/oauth-protected-resource",
+      authorizationEndpoint: "https://auth.gamma.app/oauth/authorize",
+      tokenEndpoint: "https://auth.gamma.app/oauth/token",
+      scopesHint: ["generate", "gamma:read"],
+    },
+  });
+  expect(app!.methods[1]).toMatchObject({
+    key: "mcp-api-key",
+    transport: "mcp_remote",
+    auth: "api_key",
+    ownershipModes: ["customer"],
+    defaults: { serverUrl: "https://mcp.gamma.app/mcp" },
+    keyPlacement: { location: "header", name: "X-API-KEY", prefix: null },
+  });
+  expect(app!.reviewedTools).toMatchObject({
+    quarantineNewEntries: true,
+    unlisted: "write",
+  });
+  expect(app!.agentInstructions?.id).toBe("gamma-default-v1");
 });
