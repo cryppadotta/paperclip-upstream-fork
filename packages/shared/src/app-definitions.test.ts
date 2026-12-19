@@ -994,7 +994,7 @@ describe("AppDefinition catalog", () => {
       "similarweb",
       "xero",
     ]);
-    expect(APP_STORE_DEFINITIONS).toHaveLength(319);
+    expect(APP_STORE_DEFINITIONS).toHaveLength(320);
     const connectableSlugs = new Set(
       CONNECTABLE_APP_DEFINITIONS.map((entry) => entry.slug),
     );
@@ -6295,4 +6295,43 @@ it("exposes Greptile in the app store with a default REST API v1 review method, 
     access: "all_agents",
     askFirstRiskLevels: ["write", "destructive"],
   });
+});
+
+it("exposes TinyFish in the app store with hosted MCP OAuth DCR and API key methods", () => {
+  const app = APP_STORE_DEFINITIONS.find((entry) => entry.slug === "tinyfish");
+  expect(app).toBeDefined();
+  expect(app!.categories[0]).toBe("ai");
+  expect(app!.branding?.logoUrl).toBe("/brands/apps/tinyfish.png");
+  expect(app!.methods).toHaveLength(2);
+  expect(app!.methods[0]).toMatchObject({
+    key: "mcp-oauth",
+    transport: "mcp_remote",
+    auth: "oauth",
+    ownershipModes: ["dcr"],
+    grantKinds: ["user"],
+    defaults: {
+      serverUrl: "https://agent.tinyfish.ai/mcp",
+      discoveryUrl: "https://agent.tinyfish.ai/.well-known/oauth-protected-resource/mcp",
+      authorizationEndpoint: "https://clerk.tinyfish.ai/oauth/authorize",
+      tokenEndpoint: "https://clerk.tinyfish.ai/oauth/token",
+      scopesHint: ["openid", "profile", "email", "offline_access"],
+      mcpSessionRequired: true,
+    },
+  });
+  expect(app!.methods[1]).toMatchObject({
+    key: "mcp-api-key",
+    transport: "mcp_remote",
+    auth: "api_key",
+    ownershipModes: ["customer"],
+    defaults: { serverUrl: "https://agent.tinyfish.ai/mcp", mcpSessionRequired: true },
+    keyPlacement: { location: "header", name: "X-API-Key", prefix: null },
+  });
+  expect(app!.reviewedTools).toMatchObject({
+    quarantineNewEntries: true,
+    unlisted: "write",
+  });
+  expect(app!.reviewedTools?.read).toHaveLength(19);
+  expect(app!.reviewedTools?.write).toHaveLength(12);
+  expect(app!.reviewedTools?.destructive).toHaveLength(12);
+  expect(app!.agentInstructions?.id).toBe("tinyfish-default-v1");
 });

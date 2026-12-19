@@ -1885,6 +1885,12 @@
       "localAsset": "/brands/apps/ticktick.svg"
     },
     {
+      "slug": "tinyfish",
+      "provider": "TinyFish",
+      "catalogVisible": true,
+      "localAsset": "/brands/apps/tinyfish.png"
+    },
+    {
       "slug": "tinyurl",
       "provider": "TinyURL",
       "catalogVisible": true,

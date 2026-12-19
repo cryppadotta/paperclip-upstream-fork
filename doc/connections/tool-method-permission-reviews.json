@@ -6404,6 +6404,41 @@
       "liveProof": "verified"
     },
     {
+      "app": "tinyfish",
+      "method": "mcp-oauth",
+      "auth": "oauth",
+      "policy": "explicit",
+      "requestedScopes": [
+        "openid",
+        "profile",
+        "email",
+        "offline_access"
+      ],
+      "capability": "write",
+      "supportedActions": "Search and fetch web content, inspect runs and wallets, create webpage monitors and datasets, and execute multi-step browser automations across 43 reviewed TinyFish MCP tools (19 read, 12 write, 12 destructive).",
+      "evidence": [
+        "https://agent.tinyfish.ai/.well-known/oauth-protected-resource/mcp",
+        "https://clerk.tinyfish.ai/.well-known/oauth-authorization-server",
+        "https://agent.tinyfish.ai/mcp"
+      ],
+      "reviewedAt": "2026-12-19",
+      "liveProof": "protocol-verified: RFC 9728 protected-resource metadata 200 OK, RFC 8414 auth server metadata 200 OK with PKCE S256, loopback and HTTPS DCR POST https://clerk.tinyfish.ai/oauth/register both returned 201 Created; full 43-tool MCP catalog and read-only execution verified live via mcp-api-key against https://agent.tinyfish.ai/mcp"
+    },
+    {
+      "app": "tinyfish",
+      "method": "mcp-api-key",
+      "auth": "api_key",
+      "policy": "provider-key",
+      "requestedScopes": [],
+      "capability": "provider-controlled",
+      "supportedActions": "Search and fetch web content, inspect runs and wallets, create webpage monitors and datasets, and execute multi-step browser automations across 43 reviewed TinyFish MCP tools (19 read, 12 write, 12 destructive) via X-API-Key header.",
+      "evidence": [
+        "https://agent.tinyfish.ai/mcp"
+      ],
+      "reviewedAt": "2026-12-19",
+      "liveProof": "verified-live: Authenticated against https://agent.tinyfish.ai/mcp with vaulted X-API-Key (1Password aeiuy2ggyljmagqa2za62ap52m), initialized Streamable HTTP MCP session (200 OK), ran tools/list discovering all 43 tools (19 read, 12 write, 12 destructive), and executed read-only list_runs live (200 OK, total: 0)."
+    },
+    {
       "app": "tinyurl",
       "method": "rest-api-key",
       "auth": "api_key",
