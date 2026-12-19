@@ -994,7 +994,7 @@ describe("AppDefinition catalog", () => {
       "similarweb",
       "xero",
     ]);
-    expect(APP_STORE_DEFINITIONS).toHaveLength(319);
+    expect(APP_STORE_DEFINITIONS).toHaveLength(320);
     const connectableSlugs = new Set(
       CONNECTABLE_APP_DEFINITIONS.map((entry) => entry.slug),
     );
@@ -6294,5 +6294,44 @@ it("exposes Greptile in the app store with a default REST API v1 review method, 
   expect(recommendedDefaultsForApp(app!)).toEqual({
     access: "all_agents",
     askFirstRiskLevels: ["write", "destructive"],
+  });
+});
+
+it("exposes Suno in the app store with hosted MCP OAuth (DCR), reviewed tools, and Ask-first write defaults", () => {
+  const app = APP_STORE_DEFINITIONS.find((entry) => entry.slug === "suno");
+  expect(app).toBeDefined();
+  expect(app!.categories[0]).toBe("content");
+  expect(app!.branding?.logoUrl).toBe("/brands/apps/suno.svg");
+  expect(app!.branding?.darkLogoUrl).toBe("/brands/apps/suno-dark.svg");
+  expect(app!.methods.map((method) => method.key)).toEqual(["mcp-oauth"]);
+  expect(app!.methods[0]).toMatchObject({
+    key: "mcp-oauth",
+    transport: "mcp_remote",
+    auth: "oauth",
+    ownershipModes: ["dcr"],
+    grantKinds: ["user"],
+    defaults: {
+      serverUrl: "https://api.suno.com/mcp",
+      discoveryUrl: "https://api.suno.com/.well-known/oauth-protected-resource/mcp",
+      scopesHint: [
+        "api:v0",
+        "credits:spend",
+        "download",
+        "library:read",
+        "library:search",
+        "library:write",
+        "offline_access",
+        "profile:read",
+      ],
+    },
+  });
+  expect(app!.reviewedTools).toMatchObject({
+    quarantineNewEntries: true,
+    unlisted: "write",
+  });
+  expect(app!.agentInstructions?.id).toBe("suno-default-v1");
+  expect(recommendedDefaultsForApp(app!)).toEqual({
+    access: "all_agents",
+    askFirstRiskLevels: [],
   });
 });

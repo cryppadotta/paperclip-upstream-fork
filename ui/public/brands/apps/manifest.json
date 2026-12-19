@@ -1797,6 +1797,13 @@
       "localAsset": "/brands/apps/stytch.svg"
     },
     {
+      "slug": "suno",
+      "provider": "Suno",
+      "catalogVisible": true,
+      "localAsset": "/brands/apps/suno.svg",
+      "darkAsset": "/brands/apps/suno-dark.svg"
+    },
+    {
       "slug": "supabase",
       "provider": "Supabase",
       "catalogVisible": true,

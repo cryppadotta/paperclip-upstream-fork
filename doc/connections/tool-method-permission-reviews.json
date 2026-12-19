@@ -6128,6 +6128,31 @@
       "keyPermissions": "Copy your Project ID and Secret from Stytch Dashboard -> API Keys."
     },
     {
+      "app": "suno",
+      "method": "mcp-oauth",
+      "auth": "oauth",
+      "policy": "explicit",
+      "requestedScopes": [
+        "api:v0",
+        "credits:spend",
+        "download",
+        "library:read",
+        "library:search",
+        "library:write",
+        "offline_access",
+        "profile:read"
+      ],
+      "capability": "write",
+      "supportedActions": "Generate songs, stems, covers, and lyrics, download audio, and search or manage your Suno music library through Suno's official hosted MCP server.",
+      "evidence": [
+        "https://api.suno.com/mcp",
+        "https://api.suno.com/.well-known/oauth-protected-resource/mcp",
+        "https://studio-api-prod.suno.com/api/v2/external/oauth/.well-known/oauth-authorization-server"
+      ],
+      "reviewedAt": "2026-12-19",
+      "liveProof": "protocol-verified: Probed https://api.suno.com/mcp (401 + RFC 9728 WWW-Authenticate), RFC 9728 protected-resource metadata (200), RFC 8414 authorization-server metadata (200; S256 PKCE, CIMD + DCR), and live DCR POST https://studio-api-prod.suno.com/api/v2/external/oauth/register/ with loopback redirect (201 Created, token_endpoint_auth_method=none). Interactive browser OAuth sign-in not run in headless automation."
+    },
+    {
       "app": "supabase",
       "method": "management-api",
       "auth": "api_key",
