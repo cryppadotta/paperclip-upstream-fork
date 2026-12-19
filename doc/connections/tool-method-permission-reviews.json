@@ -6734,6 +6734,24 @@
       "evidenceLimit": "Official documentation/OpenAPI plus local fixtures. No authenticated account-bound deployment/configuration/revocation proof; no disposable project credential supplied."
     },
     {
+      "app": "vidiq",
+      "method": "mcp-oauth",
+      "auth": "oauth",
+      "policy": "explicit",
+      "requestedScopes": [
+        "api"
+      ],
+      "capability": "read",
+      "supportedActions": "Query YouTube, TikTok, and Instagram trends, outlier videos, keyword demand, video transcripts, competitor channels, and connected channel analytics via vidIQ's official hosted MCP server.",
+      "evidence": [
+        "https://mcp.vidiq.com/.well-known/oauth-protected-resource",
+        "https://mcp.vidiq.com/.well-known/oauth-authorization-server",
+        "https://mcp.vidiq.com/mcp"
+      ],
+      "reviewedAt": "2026-12-19",
+      "liveProof": "not-run (protocol-verified: RFC 9728 protected-resource metadata 200 OK, RFC 8414 auth server metadata 200 OK with PKCE S256 and client_id_metadata_document_supported: true, loopback DCR POST https://mcp.vidiq.com/mcp/register 201 Created; no vidIQ test account in vault for interactive browser OAuth sign-in)"
+    },
+    {
       "app": "vimeo",
       "method": "mcp-api-key",
       "auth": "api_key",

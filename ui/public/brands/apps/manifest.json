@@ -2005,6 +2005,12 @@
       "darkAsset": "/brands/apps/vercel-dark.svg"
     },
     {
+      "slug": "vidiq",
+      "provider": "vidIQ",
+      "catalogVisible": true,
+      "localAsset": "/brands/apps/vidiq.png"
+    },
+    {
       "slug": "vimeo",
       "provider": "Vimeo",
       "catalogVisible": true,

@@ -994,7 +994,7 @@ describe("AppDefinition catalog", () => {
       "similarweb",
       "xero",
     ]);
-    expect(APP_STORE_DEFINITIONS).toHaveLength(319);
+    expect(APP_STORE_DEFINITIONS).toHaveLength(320);
     const connectableSlugs = new Set(
       CONNECTABLE_APP_DEFINITIONS.map((entry) => entry.slug),
     );
@@ -6295,4 +6295,31 @@ it("exposes Greptile in the app store with a default REST API v1 review method, 
     access: "all_agents",
     askFirstRiskLevels: ["write", "destructive"],
   });
+});
+
+it("exposes vidIQ in the app store with hosted MCP OAuth DCR and CIMD", () => {
+  const app = APP_STORE_DEFINITIONS.find((entry) => entry.slug === "vidiq");
+  expect(app).toBeDefined();
+  expect(app!.categories[0]).toBe("analytics");
+  expect(app!.branding?.logoUrl).toBe("/brands/apps/vidiq.png");
+  expect(app!.methods).toHaveLength(1);
+  expect(app!.methods[0]).toMatchObject({
+    key: "mcp-oauth",
+    transport: "mcp_remote",
+    auth: "oauth",
+    ownershipModes: ["dcr"],
+    grantKinds: ["user"],
+    defaults: {
+      serverUrl: "https://mcp.vidiq.com/mcp",
+      discoveryUrl: "https://mcp.vidiq.com/.well-known/oauth-protected-resource",
+      authorizationEndpoint: "https://mcp.vidiq.com/mcp/authorize",
+      tokenEndpoint: "https://mcp.vidiq.com/mcp/token",
+      scopesHint: ["api"],
+    },
+  });
+  expect(app!.reviewedTools).toMatchObject({
+    quarantineNewEntries: true,
+    unlisted: "write",
+  });
+  expect(app!.agentInstructions?.id).toBe("vidiq-default-v1");
 });
