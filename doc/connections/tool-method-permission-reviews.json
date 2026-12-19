@@ -7156,6 +7156,28 @@
       "reviewedAt": "2026-12-10",
       "liveProof": "not-run",
       "evidenceLimit": "Acts as the automatic fallback method when Paperclip Cloud's dreamdata.mcp profile is not advertised, supporting RFC 7591 dynamic client registration on Dreamdata-allowlisted self-hosted callbacks and customer-supplied OAuth client credentials under Advanced (from mcp-feedback@dreamdata.io). Dreamdata's OAuth server uses a closed client/redirect-URI allowlist and does not support CIMD (client_id_metadata_document_supported: false). Public MCP and OAuth 2.1 metadata verified live on 2026-12-10; account-bound live OAuth proof pending allowlist approval."
+    },
+    {
+      "app": "activecampaign",
+      "method": "mcp-oauth",
+      "auth": "oauth",
+      "policy": "explicit",
+      "requestedScopes": [
+        "org:read",
+        "project:write",
+        "team:write",
+        "event:write"
+      ],
+      "capability": "write",
+      "supportedActions": "Read and manage ActiveCampaign contacts, email campaigns, automations, lists, tags, and CRM deals via ActiveCampaign's official hosted MCP server using OAuth 2.1 Dynamic Client Registration.",
+      "evidence": [
+        "https://mcp.app-us1.com/.well-known/oauth-protected-resource",
+        "https://mcp.app-us1.com/.well-known/oauth-authorization-server",
+        "https://mcp.app-us1.com/oauth/register"
+      ],
+      "reviewedAt": "2026-12-19",
+      "liveProof": "not-run",
+      "evidenceLimit": "Live protocol discovery verified on 2026-12-19: POST https://mcp.app-us1.com/http returned 401 with WWW-Authenticate resource_metadata, RFC 9728 PRM and RFC 8414 AS metadata returned 200, and RFC 7591 DCR at https://mcp.app-us1.com/oauth/register with loopback redirect URI returned 201 Created. Interactive browser OAuth token exchange pending account sign-in."
     }
   ]
 }

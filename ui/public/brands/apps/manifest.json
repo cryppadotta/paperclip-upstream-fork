@@ -2135,6 +2135,12 @@
       "provider": "Dreamdata",
       "catalogVisible": true,
       "localAsset": "/brands/apps/dreamdata.png"
+    },
+    {
+      "slug": "activecampaign",
+      "provider": "ActiveCampaign",
+      "catalogVisible": true,
+      "localAsset": "/brands/apps/activecampaign.png"
     }
   ]
 }

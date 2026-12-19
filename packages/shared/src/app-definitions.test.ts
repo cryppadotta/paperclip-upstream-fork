@@ -994,7 +994,7 @@ describe("AppDefinition catalog", () => {
       "similarweb",
       "xero",
     ]);
-    expect(APP_STORE_DEFINITIONS).toHaveLength(319);
+    expect(APP_STORE_DEFINITIONS).toHaveLength(320);
     const connectableSlugs = new Set(
       CONNECTABLE_APP_DEFINITIONS.map((entry) => entry.slug),
     );
@@ -6295,4 +6295,38 @@ it("exposes Greptile in the app store with a default REST API v1 review method, 
     access: "all_agents",
     askFirstRiskLevels: ["write", "destructive"],
   });
+});
+
+it("includes ActiveCampaign as a hosted MCP OAuth DCR connector", () => {
+  const app = APP_STORE_DEFINITIONS.find((entry) => entry.slug === "activecampaign");
+  expect(app).toBeDefined();
+  expect(app!.categories).toEqual(["communication", "productivity"]);
+  expect(app!.branding?.logoUrl).toBe("/brands/apps/activecampaign.png");
+  expect(app!.methods).toHaveLength(1);
+  expect(app!.methods[0]).toMatchObject({
+    key: "mcp-oauth",
+    transport: "mcp_remote",
+    auth: "oauth",
+    oauthClientRegistration: "dcr",
+    ownershipModes: ["dcr"],
+    riskTier: "S3",
+    defaults: {
+      serverUrl: "https://mcp.app-us1.com/http",
+      discoveryUrl: "https://mcp.app-us1.com/.well-known/oauth-protected-resource",
+      authorizationEndpoint: "https://mcp.app-us1.com/authorize",
+      tokenEndpoint: "https://mcp.app-us1.com/oauth/token",
+      scopesHint: ["org:read", "project:write", "team:write", "event:write"],
+    },
+  });
+  expect(app!.reviewedTools).toMatchObject({
+    quarantineNewEntries: true,
+    unlisted: "write",
+  });
+  expect(app!.reviewedTools?.read).toEqual(
+    expect.arrayContaining(["list_contacts", "list_campaigns", "list_automations", "list_deals"]),
+  );
+  expect(app!.reviewedTools?.write).toEqual(
+    expect.arrayContaining(["create_or_update_contact", "generate_campaign", "create_deal"]),
+  );
+  expect(app!.agentInstructions?.id).toBe("activecampaign-default-v1");
 });
