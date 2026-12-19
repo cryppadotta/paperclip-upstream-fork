@@ -5460,6 +5460,27 @@
       "evidenceLimit": "Live-verified strictly read-only account, model, collection, and hardware calls against https://api.replicate.com/v1; billable prediction creation/cancellation is unit-tested."
     },
     {
+      "app": "replit",
+      "method": "mcp-oauth",
+      "auth": "oauth",
+      "policy": "explicit",
+      "requestedScopes": [
+        "apps:read",
+        "apps:write",
+        "offline_access"
+      ],
+      "capability": "write",
+      "supportedActions": "Ask questions about Replit apps and create or iterate on full-stack Replit applications via Replit's official hosted MCP server.",
+      "evidence": [
+        "https://mcp.replit.com/.well-known/oauth-protected-resource/server/mcp",
+        "https://mcp.replit.com/.well-known/oauth-authorization-server",
+        "https://replit.com/.well-known/oauth-authorization-server/oidc",
+        "https://mcp.replit.com/server/mcp"
+      ],
+      "reviewedAt": "2026-12-19",
+      "liveProof": "not-run (protocol-verified: RFC 9728 protected-resource metadata 200 OK, RFC 8414 auth server metadata 200 OK with PKCE S256, loopback and HTTPS DCR POST https://replit.com/oidc/reg both returned 201 Created; no Replit test account in vault for interactive browser OAuth sign-in)"
+    },
+    {
       "app": "resend",
       "method": "mcp-oauth",
       "auth": "oauth",

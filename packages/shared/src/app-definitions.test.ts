@@ -994,7 +994,7 @@ describe("AppDefinition catalog", () => {
       "similarweb",
       "xero",
     ]);
-    expect(APP_STORE_DEFINITIONS).toHaveLength(319);
+    expect(APP_STORE_DEFINITIONS).toHaveLength(320);
     const connectableSlugs = new Set(
       CONNECTABLE_APP_DEFINITIONS.map((entry) => entry.slug),
     );
@@ -6295,4 +6295,31 @@ it("exposes Greptile in the app store with a default REST API v1 review method, 
     access: "all_agents",
     askFirstRiskLevels: ["write", "destructive"],
   });
+});
+
+it("exposes Replit in the app store with hosted MCP OAuth DCR", () => {
+  const app = APP_STORE_DEFINITIONS.find((entry) => entry.slug === "replit");
+  expect(app).toBeDefined();
+  expect(app!.categories[0]).toBe("developer");
+  expect(app!.branding?.logoUrl).toBe("/brands/apps/replit.svg");
+  expect(app!.methods).toHaveLength(1);
+  expect(app!.methods[0]).toMatchObject({
+    key: "mcp-oauth",
+    transport: "mcp_remote",
+    auth: "oauth",
+    ownershipModes: ["dcr"],
+    grantKinds: ["user"],
+    defaults: {
+      serverUrl: "https://mcp.replit.com/server/mcp",
+      discoveryUrl: "https://mcp.replit.com/.well-known/oauth-protected-resource/server/mcp",
+      authorizationEndpoint: "https://replit.com/oidc/auth",
+      tokenEndpoint: "https://replit.com/oidc/token",
+      scopesHint: ["apps:read", "apps:write", "offline_access"],
+    },
+  });
+  expect(app!.reviewedTools).toMatchObject({
+    quarantineNewEntries: true,
+    unlisted: "write",
+  });
+  expect(app!.agentInstructions?.id).toBe("replit-default-v1");
 });
