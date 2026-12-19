@@ -32,6 +32,12 @@
       "localAsset": "/brands/apps/activepieces.svg"
     },
     {
+      "slug": "adspirer",
+      "provider": "Adspirer",
+      "catalogVisible": true,
+      "localAsset": "/brands/apps/adspirer.svg"
+    },
+    {
       "slug": "aftership",
       "provider": "AfterShip",
       "catalogVisible": true,
