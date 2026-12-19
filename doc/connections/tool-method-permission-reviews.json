@@ -4003,6 +4003,25 @@
       "liveProof": "not-run"
     },
     {
+      "app": "magicpath",
+      "method": "mcp-oauth",
+      "auth": "oauth",
+      "policy": "explicit",
+      "requestedScopes": [
+        "magicpath:read",
+        "magicpath:write"
+      ],
+      "capability": "write",
+      "supportedActions": "Inspect MagicPath teams, projects, themes, and components, create or edit interactive React/TypeScript UI designs and canvas shapes, and export components to local code via MagicPath's official hosted MCP server.",
+      "evidence": [
+        "https://api.magicpath.ai/.well-known/oauth-protected-resource/mcp",
+        "https://api.magicpath.ai/.well-known/oauth-authorization-server",
+        "https://github.com/MagicPathAI/magicpath-agent-plugin"
+      ],
+      "reviewedAt": "2026-12-19",
+      "liveProof": "not-run (protocol-verified: POST https://api.magicpath.ai/mcp returned 401 JSON-RPC -32001; RFC 9728 protected-resource metadata at /.well-known/oauth-protected-resource/mcp 200 OK with scopes_supported [magicpath:read, magicpath:write]; RFC 8414 auth server metadata 200 OK with PKCE S256; RFC 7591 DCR POST https://api.magicpath.ai/register returned 201 Created for both loopback and HTTPS redirect URIs; interactive browser OAuth sign-in not run headlessly)"
+    },
+    {
       "app": "mailboxlayer",
       "method": "rest-api-key",
       "auth": "api_key",

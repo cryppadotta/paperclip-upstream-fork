@@ -994,7 +994,7 @@ describe("AppDefinition catalog", () => {
       "similarweb",
       "xero",
     ]);
-    expect(APP_STORE_DEFINITIONS).toHaveLength(319);
+    expect(APP_STORE_DEFINITIONS).toHaveLength(320);
     const connectableSlugs = new Set(
       CONNECTABLE_APP_DEFINITIONS.map((entry) => entry.slug),
     );
@@ -6295,4 +6295,34 @@ it("exposes Greptile in the app store with a default REST API v1 review method, 
     access: "all_agents",
     askFirstRiskLevels: ["write", "destructive"],
   });
+});
+
+it("exposes MagicPath in the app store with hosted MCP OAuth (DCR via path PRM), reviewed tools, and agent instructions", () => {
+  const app = APP_STORE_DEFINITIONS.find((entry) => entry.slug === "magicpath");
+  expect(app).toBeDefined();
+  expect(app!.categories[0]).toBe("content");
+  expect(app!.branding?.logoUrl).toBe("/brands/apps/magicpath.png");
+  expect(app!.docsUrl).toBe("https://github.com/MagicPathAI/magicpath-agent-plugin");
+  expect(app!.methods).toHaveLength(1);
+  expect(app!.methods[0]).toMatchObject({
+    key: "mcp-oauth",
+    transport: "mcp_remote",
+    auth: "oauth",
+    ownershipModes: ["dcr"],
+    grantKinds: ["user"],
+    riskTier: "S3",
+    defaults: {
+      serverUrl: "https://api.magicpath.ai/mcp",
+      discoveryUrl: "https://api.magicpath.ai/.well-known/oauth-protected-resource/mcp",
+      authorizationEndpoint: "https://api.magicpath.ai/authorize",
+      tokenEndpoint: "https://api.magicpath.ai/token",
+      scopesHint: ["magicpath:read", "magicpath:write"],
+    },
+  });
+  expect(app!.reviewedTools).toMatchObject({
+    quarantineNewEntries: true,
+    unlisted: "write",
+  });
+  expect(app!.reviewedTools?.read).toEqual(["get_context"]);
+  expect(app!.agentInstructions?.id).toBe("magicpath-default-v1");
 });

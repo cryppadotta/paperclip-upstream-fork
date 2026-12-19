@@ -1139,6 +1139,12 @@
       "localAsset": "/brands/apps/lusha.png"
     },
     {
+      "slug": "magicpath",
+      "provider": "MagicPath",
+      "catalogVisible": true,
+      "localAsset": "/brands/apps/magicpath.png"
+    },
+    {
       "slug": "mailboxlayer",
       "provider": "Mailboxlayer",
       "catalogVisible": true,
