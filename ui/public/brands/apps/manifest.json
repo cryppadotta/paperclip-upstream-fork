@@ -536,6 +536,12 @@
       "localAsset": "/brands/apps/descope.png"
     },
     {
+      "slug": "descript",
+      "provider": "Descript",
+      "catalogVisible": true,
+      "localAsset": "/brands/apps/descript.svg"
+    },
+    {
       "slug": "dev-to",
       "provider": "DEV.to",
       "catalogVisible": true,

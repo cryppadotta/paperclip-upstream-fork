@@ -994,7 +994,7 @@ describe("AppDefinition catalog", () => {
       "similarweb",
       "xero",
     ]);
-    expect(APP_STORE_DEFINITIONS).toHaveLength(319);
+    expect(APP_STORE_DEFINITIONS).toHaveLength(320);
     const connectableSlugs = new Set(
       CONNECTABLE_APP_DEFINITIONS.map((entry) => entry.slug),
     );
@@ -6295,4 +6295,45 @@ it("exposes Greptile in the app store with a default REST API v1 review method, 
     access: "all_agents",
     askFirstRiskLevels: ["write", "destructive"],
   });
+});
+
+it("exposes Descript in the app store with hosted MCP OAuth (DCR), reviewed tools, and agent instructions", () => {
+  const app = APP_STORE_DEFINITIONS.find((entry) => entry.slug === "descript");
+  expect(app).toBeDefined();
+  expect(app!.categories[0]).toBe("content");
+  expect(app!.branding?.logoUrl).toBe("/brands/apps/descript.svg");
+  expect(app!.docsUrl).toBe("https://www.descript.com/api");
+  expect(app!.methods).toHaveLength(1);
+  expect(app!.methods[0]).toMatchObject({
+    key: "mcp-oauth",
+    transport: "mcp_remote",
+    auth: "oauth",
+    ownershipModes: ["dcr"],
+    grantKinds: ["user"],
+    riskTier: "S3",
+    defaults: {
+      serverUrl: "https://api.descript.com/v2/mcp",
+      discoveryUrl: "https://api.descript.com/.well-known/oauth-protected-resource/v2/mcp",
+      authorizationEndpoint: "https://web.descript.com/authorize",
+      tokenEndpoint: "https://auth.descript.com/v1/oauth2/token",
+      scopesHint: [
+        "openid",
+        "profile",
+        "offline_access",
+        "mcp:call_tool",
+        "mcp:full_access",
+      ],
+    },
+  });
+  expect(app!.reviewedTools).toMatchObject({
+    quarantineNewEntries: true,
+    unlisted: "write",
+  });
+  expect(app!.reviewedTools?.read).toEqual(
+    expect.arrayContaining(["search_drive", "list_projects", "get_project", "wait_for_job"]),
+  );
+  expect(app!.reviewedTools?.write).toEqual(
+    expect.arrayContaining(["import_media", "prompt_project_agent", "publish_project", "export_transcript"]),
+  );
+  expect(app!.agentInstructions?.id).toBe("descript-default-v1");
 });

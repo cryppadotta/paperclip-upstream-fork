@@ -1646,6 +1646,28 @@
       "evidenceLimit": "Public read-only Forem/DEV.to REST endpoints live-verified end-to-end; write endpoints are excluded in v1."
     },
     {
+      "app": "descript",
+      "method": "mcp-oauth",
+      "auth": "oauth",
+      "policy": "explicit",
+      "requestedScopes": [
+        "openid",
+        "profile",
+        "offline_access",
+        "mcp:call_tool",
+        "mcp:full_access"
+      ],
+      "capability": "write",
+      "supportedActions": "Search Descript drives and projects, import audio and video media, prompt Underlord to edit compositions, and export or publish projects via Descript's official hosted MCP server.",
+      "evidence": [
+        "https://api.descript.com/.well-known/oauth-protected-resource/v2/mcp",
+        "https://auth.descript.com/.well-known/oauth-authorization-server",
+        "https://www.descript.com/api"
+      ],
+      "reviewedAt": "2026-12-19",
+      "liveProof": "not-run (protocol-verified: POST https://api.descript.com/v2/mcp returned 401 with WWW-Authenticate resource_metadata; RFC 9728 protected-resource metadata 200 OK; RFC 8414 auth server metadata at https://auth.descript.com 200 OK with PKCE S256 + CIMD; RFC 7591 DCR POST https://auth.descript.com/v1/oauth2/register returned 201 Created for both loopback and HTTPS redirect URIs; interactive browser OAuth sign-in not run headlessly)"
+    },
+    {
       "app": "diffbot",
       "method": "diffbot-api-key",
       "auth": "api_key",
