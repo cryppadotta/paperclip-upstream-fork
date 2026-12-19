@@ -994,7 +994,7 @@ describe("AppDefinition catalog", () => {
       "similarweb",
       "xero",
     ]);
-    expect(APP_STORE_DEFINITIONS).toHaveLength(319);
+    expect(APP_STORE_DEFINITIONS).toHaveLength(320);
     const connectableSlugs = new Set(
       CONNECTABLE_APP_DEFINITIONS.map((entry) => entry.slug),
     );
@@ -6295,4 +6295,35 @@ it("exposes Greptile in the app store with a default REST API v1 review method, 
     access: "all_agents",
     askFirstRiskLevels: ["write", "destructive"],
   });
+});
+
+it("includes Hightouch as a governed REST API v1 connector", () => {
+  const app = APP_STORE_DEFINITIONS.find((entry) => entry.slug === "hightouch");
+  expect(app).toBeDefined();
+  expect(app!.categories).toEqual(["data", "analytics"]);
+  expect(app!.branding?.logoUrl).toBe("/brands/apps/hightouch.svg");
+  expect(app!.methods).toHaveLength(1);
+  expect(app!.methods[0]).toMatchObject({
+    key: "rest-api-key",
+    transport: "rest_api",
+    auth: "api_key",
+    ownershipModes: ["customer"],
+    riskTier: "S2",
+    defaults: {
+      serverUrl: "https://api.hightouch.com/api/v1",
+    },
+    keyPlacement: {
+      location: "header",
+      name: "Authorization",
+      prefix: "Bearer ",
+    },
+  });
+  expect(app!.reviewedTools).toMatchObject({
+    quarantineNewEntries: true,
+    unlisted: "write",
+  });
+  expect(app!.reviewedTools?.read).toHaveLength(6);
+  expect(app!.reviewedTools?.write).toEqual(["hightouch_trigger_sync"]);
+  expect(app!.reviewedTools?.destructive).toEqual([]);
+  expect(app!.agentInstructions?.id).toBe("hightouch-default-v1");
 });

@@ -7156,6 +7156,22 @@
       "reviewedAt": "2026-12-10",
       "liveProof": "not-run",
       "evidenceLimit": "Acts as the automatic fallback method when Paperclip Cloud's dreamdata.mcp profile is not advertised, supporting RFC 7591 dynamic client registration on Dreamdata-allowlisted self-hosted callbacks and customer-supplied OAuth client credentials under Advanced (from mcp-feedback@dreamdata.io). Dreamdata's OAuth server uses a closed client/redirect-URI allowlist and does not support CIMD (client_id_metadata_document_supported: false). Public MCP and OAuth 2.1 metadata verified live on 2026-12-10; account-bound live OAuth proof pending allowlist approval."
+    },
+    {
+      "app": "hightouch",
+      "method": "rest-api-key",
+      "auth": "api_key",
+      "policy": "explicit",
+      "requestedScopes": [],
+      "capability": "write",
+      "supportedActions": "Inspect Hightouch Reverse ETL syncs, sync run history, models, destinations, and sources, and manually trigger sync runs via Hightouch REST API v1 using a vaulted Workspace API key.",
+      "evidence": [
+        "https://hightouch.com/docs/api-reference",
+        "https://api.hightouch.com/api/v1/syncs"
+      ],
+      "reviewedAt": "2026-12-19",
+      "liveProof": "not-run",
+      "evidenceLimit": "Unauthenticated live probe of https://api.hightouch.com/api/v1/syncs verified 401 JSON authentication error on 2026-12-19. Authenticated live workspace API key verification pending Workspace API key provisioning."
     }
   ]
 }
