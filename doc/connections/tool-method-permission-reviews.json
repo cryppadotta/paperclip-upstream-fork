@@ -78,6 +78,28 @@
       "liveProof": "verified-live: Connected Activepieces Hosted MCP (https://mcp.activepieces.com/mcp) live in Chrome via OAuth DCR (dotta@paperclip.ing, Paperclip's Project), discovered 51 MCP actions (Read 22, Write 29) all defaulted to Allowed with Track D activepieces-default-v1 ON, and executed a real Paperclip Runner task (CON-50) invoking ap_list_flows, ap_flow_structure, ap_list_folders, and ap_list_tables against live workspace data (Paperclip Test Flow 9H8jc22M4UpjjPU1UWcT6, DISABLED draft, 1 EMPTY trigger step, 0 folders, 0 tables, zero mutations). (Write tools and OAuth token refresh not separately exercised live.)"
     },
     {
+      "app": "adobe-creative-cloud",
+      "method": "mcp-oauth",
+      "auth": "oauth",
+      "policy": "explicit",
+      "requestedScopes": [
+        "openid",
+        "AdobeID",
+        "offline_access",
+        "llm.assets.manage",
+        "llm.assets.upload"
+      ],
+      "capability": "write",
+      "supportedActions": "Search and preview Creative Cloud assets and brand kits, upload and organize files, license Adobe Stock assets, generate Firefly visuals, render layouts, and edit images or audio/video through Adobe's official hosted MCP server.",
+      "evidence": [
+        "https://adobe-creativity.adobe.io/mcp",
+        "https://adobe-creativity.adobe.io/.well-known/oauth-protected-resource/mcp",
+        "https://ims-na1.adobelogin.com/.well-known/oauth-authorization-server"
+      ],
+      "reviewedAt": "2026-12-19",
+      "liveProof": "protocol-verified: Probed RFC 9728 protected-resource metadata at https://adobe-creativity.adobe.io/.well-known/oauth-protected-resource/mcp (200; mcp_protocol_version=2025-06-18, authorization_servers=https://ims-na1.adobelogin.com), RFC 8414 & OIDC metadata at https://ims-na1.adobelogin.com/.well-known/oauth-authorization-server (200; S256 PKCE, PAR, DCR), and live DCR POST https://ims-na1.adobelogin.com/ims/register with loopback redirect (201 Created, token_endpoint_auth_method=none). Unauthenticated POST/GET to /mcp returns 403, so discoveryUrl is explicitly pinned to the RFC 9728 PRM URL. Interactive Adobe ID browser OAuth sign-in not run in headless automation."
+    },
+    {
       "app": "aftership",
       "method": "rest-api-key",
       "auth": "api_key",

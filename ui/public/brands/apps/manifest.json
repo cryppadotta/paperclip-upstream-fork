@@ -32,6 +32,17 @@
       "localAsset": "/brands/apps/activepieces.svg"
     },
     {
+      "slug": "adobe-creative-cloud",
+      "provider": "Adobe Creative Cloud",
+      "catalogVisible": true,
+      "localAsset": "/brands/apps/adobe-creative-cloud.png",
+      "aliases": [
+        "Adobe",
+        "Adobe for Creativity",
+        "Creative Cloud"
+      ]
+    },
+    {
       "slug": "aftership",
       "provider": "AfterShip",
       "catalogVisible": true,
